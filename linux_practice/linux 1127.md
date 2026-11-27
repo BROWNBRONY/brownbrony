@@ -465,8 +465,8 @@ id: 'c10_recover': no such user
 root@myvis0612:~/linux-lab/unit10# REC_UID=$(cat /root/linux-lab/unit10/results/recovery-uid.txt)
 cat: /root/linux-lab/unit10/results/recovery-uid.txt: No such file or directory
 
-# ==================== 78. 批量创建实验账户并生成审计报告 ====================
-# 运行批量创建脚本后抽查首尾账户。另一次实验创建 30 个账户，最后把账户审计输出写入报告。此处摘录执行和验证结果。
+# ==================== 78. 批量创建 10 个实验账户 ====================
+# 运行批量创建脚本后，核验组成员并抽查首尾账户。
 root@myvis0612:~/linux-lab/unit10# /root/linux-lab/unit10/create_users.sh
 已创建：c10_batch01
 已创建：c10_batch02
@@ -485,22 +485,6 @@ root@myvis0612:~/linux-lab/unit10# id c10_batch01
 uid=1012(c10_batch01) gid=1019(c10_batch01) groups=1019(c10_batch01),1018(c10_batch)
 root@myvis0612:~/linux-lab/unit10# id c10_batch10
 uid=1021(c10_batch10) gid=1028(c10_batch10) groups=1028(c10_batch10),1018(c10_batch)
-
-root@myvis0612:~/linux-lab/unit10/umask-test# /root/linux-lab/unit10/create_30_users.sh
-已创建 c10_myuser01
-已创建 c10_myuser02
-已创建 c10_myuser03
-已创建 c10_myuser04
-已创建 c10_myuser05
-已创建 c10_myuser06
-
-# 以上为输出摘录。
-root@myvis0612:~/linux-lab/unit10/umask-test# getent group c10_mygroup
-c10_mygroup:x:1032:c10_myuser01,c10_myuser02,c10_myuser03,c10_myuser04,c10_myuser05,c10_myuser06,c10_myuser07,c10_myuser08,c10_myuser09,c10_myuser10,c10_myuser11,c10_myuser12,c10_myuser13,c10_myuser14,c10_myuser15,c10_myuser16,c10_myuser17,c10_myuser18,c10_myuser19,c10_myuser20,c10_myuser21,c10_myuser22,c10_myuser23,c10_myuser24,c10_myuser25,c10_myuser26,c10_myuser27,c10_myuser28,c10_myuser29,c10_myuser30
-
-root@myvis0612:~/linux-lab/unit10/umask-test# /root/linux-lab/unit10/account_audit.sh \
->     > /root/linux-lab/unit10/results/account-audit.txt
-root@myvis0612:~/linux-lab/unit10/umask-test# less /root/linux-lab/unit10/results/account-audit.txt
 
 # ==================== 79. 比较 umask 并检查新用户模板 ====================
 # umask 从新建对象请求的权限中屏蔽相应位。新用户主目录可从 /etc/skel 复制默认配置。
@@ -728,4 +712,74 @@ root@myvis0612:~/linux-lab/unit10/umask-test# sudo -u c10_sysuser3 ls /opt/c10_s
 ls: cannot open directory '/opt/c10_sysdir': Permission denied
 root@myvis0612:~/linux-lab/unit10/umask-test# sudo -u c10_remote ls /opt/c10_sysdir
 
+# ==================== 83. 批量创建 30 个账户并核验 ====================
+# 摘录批量创建结果，再抽查首尾账户、附加组和密码文件权限。
+root@myvis0612:~/linux-lab/unit10/umask-test# /root/linux-lab/unit10/create_30_users.sh
+已创建 c10_myuser01
+已创建 c10_myuser02
+已创建 c10_myuser03
+# 中间创建记录略。
+已创建 c10_myuser30
+账号创建完成
+root@myvis0612:~/linux-lab/unit10/umask-test# getent passwd c10_myuser09
+c10_myuser09:x:1033:1041::/home/c10_myuser09:/bin/bash
+root@myvis0612:~/linux-lab/unit10/umask-test# getent passwd c10_myuser01
+c10_myuser01:x:1025:1033::/home/c10_myuser01:/bin/bash
+root@myvis0612:~/linux-lab/unit10/umask-test# getent passwd c10_myuser30
+c10_myuser30:x:1054:1062::/home/c10_myuser30:/bin/bash
+root@myvis0612:~/linux-lab/unit10/umask-test# getent group c10_mygroup
+c10_mygroup:x:1032:c10_myuser01,c10_myuser02,c10_myuser03,c10_myuser04,c10_myuser05,c10_myuser06,c10_myuser07,c10_myuser08,c10_myuser09,c10_myuser10,c10_myuser11,c10_myuser12,c10_myuser13,c10_myuser14,c10_myuser15,c10_myuser16,c10_myuser17,c10_myuser18,c10_myuser19,c10_myuser20,c10_myuser21,c10_myuser22,c10_myuser23,c10_myuser24,c10_myuser25,c10_myuser26,c10_myuser27,c10_myuser28,c10_myuser29,c10_myuser30
+root@myvis0612:~/linux-lab/unit10/umask-test# wc -l /root/linux-lab/unit10/account.password
+30 /root/linux-lab/unit10/account.password
+root@myvis0612:~/linux-lab/unit10/umask-test# stat -c '%a %U %G %n' /root/linux-lab/unit10/account.password
+600 root root /root/linux-lab/unit10/account.password
+
+# ==================== 84. 排查无主文件并完成账户审计 ====================
+# 检查当前文件系统上的无主文件，再检查实验目录中无主或无组的条目。原记录中这两条命令均无输出。
+root@myvis0612:~/linux-lab/unit10/umask-test# find / -xdev -nouser -print 2>/dev/null
+root@myvis0612:~/linux-lab/unit10/umask-test# find /home /remote /srv /opt \
+>     \( -nouser -o -nogroup \) \
+>     -print 2>/dev/null
+
+# 复查项目目录与系统用户目录的访问 ACL 和默认 ACL。
+root@myvis0612:~/linux-lab/unit10/umask-test# getfacl /srv/c10_project
+getfacl: Removing leading '/' from absolute path names
+# file: srv/c10_project
+# owner: root
+# group: c10_dev
+# flags: -s-
+user::rwx
+user:c10_ops01:r-x
+user:c10_ops02:---
+group::rwx
+mask::rwx
+other::---
+default:user::rwx
+default:user:c10_ops01:r-x
+default:group::rwx
+default:mask::rwx
+default:other::---
+
+root@myvis0612:~/linux-lab/unit10/umask-test# getfacl /opt/c10_sysdir
+getfacl: Removing leading '/' from absolute path names
+# file: opt/c10_sysdir
+# owner: root
+# group: c10_sysgroup
+# flags: -s-
+user::rwx
+user:c10_sysuser3:---
+user:c10_remote:r-x
+group::rwx
+mask::rwx
+other::---
+default:user::rwx
+default:user:c10_remote:r-x
+default:group::rwx
+default:mask::rwx
+default:other::---
+
+# 将审计输出保存到文件，再用 less 查看。
+root@myvis0612:~/linux-lab/unit10/umask-test# /root/linux-lab/unit10/account_audit.sh \
+>     > /root/linux-lab/unit10/results/account-audit.txt
+root@myvis0612:~/linux-lab/unit10/umask-test# less /root/linux-lab/unit10/results/account-audit.txt
 ```
