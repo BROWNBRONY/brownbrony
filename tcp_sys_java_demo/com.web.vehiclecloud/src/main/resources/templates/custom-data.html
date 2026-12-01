@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>カスタムデータの送受信</title>
+    <style>
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid #aaa; padding: 6px 10px; }
+        th { background: #f0f0f0; }
+        .section { margin-bottom: 30px; }
+    </style>
+</head>
+<body>
+<h2>カスタム上りデータ</h2>
+<div class="section">
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>車両ID</th>
+            <th>データ長</th>
+            <th>データ内容</th>
+            <th>登録時刻</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="item : ${upList}">
+            <td th:text="${item.id}"></td>
+            <td th:text="${item.vehicleId}"></td>
+            <td th:text="${item.dataLen}"></td>
+            <td th:text="${item.data}"></td>
+            <td th:text="${item.createTime}"></td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+<h2>カスタム下りデータ</h2>
+<div class="section">
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>車両ID</th>
+            <th>データ長</th>
+            <th>データ内容</th>
+            <th>登録時刻</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="item : ${downList}">
+            <td th:text="${item.id}"></td>
+            <td th:text="${item.vehicleId}"></td>
+            <td th:text="${item.dataLen}"></td>
+            <td th:text="${item.data}"></td>
+            <td th:text="${item.createTime}"></td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+<h3>下りカスタムデータ送信</h3>
+<form th:action="@{/send-custom-data}" method="post">
+    <label>車両ID: <input type="text" name="vehicleId" required maxlength="8"></label>
+    <label>データ内容: <input type="text" name="dataContent" required></label>
+    <button type="submit">送信</button>
+</form>
+<div th:if="${msg}" th:text="${msg}" style="color:green;"></div>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>準静的パラメータデータ</title>
+    <style>
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid #aaa; padding: 6px 10px; }
+        th { background: #f0f0f0; }
+    </style>
+</head>
+<body>
+<h2>準静的パラメータデータ</h2>
+<table>
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>車両ID</th>
+        <th>ソフトウェアバージョン長</th>
+        <th>ソフトウェアバージョン</th>
+        <th>ハードウェアバージョン長</th>
+        <th>ハードウェアバージョン</th>
+        <th>自律走行ソフトバージョン長</th>
+        <th>自律走行ソフトバージョン</th>
+        <th>無線通信タイプ</th>
+        <th>位置精度</th>
+        <th>時間同期方式</th>
+        <th>座標系タイプ</th>
+        <th>ユーザ定義フィールド長</th>
+        <th>ユーザ定義フィールド内容</th>
+        <th>メッセージシーケンス番号</th>
+        <th>応答結果</th>
+        <th>送信時間</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="item : ${staticList}">
+        <td th:text="${item.id}"></td>
+        <td th:text="${item.vehicleId}"></td>
+        <td th:text="${item.swVersionLength}"></td>
+        <td th:text="${item.swVersion}"></td>
+        <td th:text="${item.hwVersionLength}"></td>
+        <td th:text="${item.hwVersion}"></td>
+        <td th:text="${item.adVersionLength}"></td>
+        <td th:text="${item.adVersion}"></td>
+        <td th:text="${item.comType}"></td>
+        <td th:text="${item.posConfidence}"></td>
+        <td th:text="${item.timeSync}"></td>
+        <td th:text="${item.gnssType}"></td>
+        <td th:text="${item.userdefinedDataLength}"></td>
+        <td th:text="${item.userdefinedData}"></td>
+        <td th:text="${item.seq}"></td>
+        <td th:text="${item.res}"></td>
+        <td th:text="${item.createTime}"></td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>

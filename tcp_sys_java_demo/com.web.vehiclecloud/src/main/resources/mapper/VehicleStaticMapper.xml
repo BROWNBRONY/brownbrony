@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.web.vehiclecloud.mapper.VehicleStaticMapper">
+
+    <resultMap id="VehicleStaticResultMap" type="com.web.vehiclecloud.entity.VehicleStatic">
+        <id property="id" column="id"/>
+        <result property="vehicleId" column="vehicle_id"/>
+        <result property="swVersionLength" column="sw_version_length"/>
+        <result property="swVersion" column="sw_version"/>
+        <result property="hwVersionLength" column="hw_version_length"/>
+        <result property="hwVersion" column="hw_version"/>
+        <result property="adVersionLength" column="ad_version_length"/>
+        <result property="adVersion" column="ad_version"/>
+        <result property="comType" column="com_type"/>
+        <result property="posConfidence" column="pos_confidence"/>
+        <result property="timeSync" column="time_sync"/>
+        <result property="gnssType" column="gnss_type"/>
+        <result property="userdefinedDataLength" column="userdefined_data_length"/>
+        <result property="userdefinedData" column="userdefined_data"/>
+        <result property="seq" column="seq"/>
+        <result property="res" column="res"/>
+        <result property="createTime" column="create_time"/>
+    </resultMap>
+
+    <select id="selectAll" resultMap="VehicleStaticResultMap">
+        SELECT * FROM vehicle_cloud_inh ORDER BY create_time DESC
+    </select>
+
+    <select id="selectByVehicleId" resultMap="VehicleStaticResultMap" parameterType="string">
+        SELECT * FROM vehicle_cloud_inh WHERE vehicle_id = #{vehicleId} ORDER BY create_time DESC
+    </select>
+
+    <select id="selectById" resultMap="VehicleStaticResultMap" parameterType="long">
+        SELECT * FROM vehicle_cloud_inh WHERE id = #{id}
+    </select>
+
+    <insert id="insert" parameterType="com.web.vehiclecloud.entity.VehicleStatic" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO vehicle_cloud_inh
+        (vehicle_id, sw_version_length, sw_version, hw_version_length, hw_version, ad_version_length, ad_version, com_type, pos_confidence, time_sync, gnss_type, userdefined_data_length, userdefined_data, seq, res, create_time)
+        VALUES
+        (#{vehicleId}, #{swVersionLength}, #{swVersion}, #{hwVersionLength}, #{hwVersion}, #{adVersionLength}, #{adVersion}, #{comType}, #{posConfidence}, #{timeSync}, #{gnssType}, #{userdefinedDataLength}, #{userdefinedData}, #{seq}, #{res}, #{createTime})
+    </insert>
+
+    <update id="updateResponse" parameterType="map">
+        UPDATE vehicle_cloud_inh SET seq = #{seq}, res = #{res} WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById" parameterType="long">
+        DELETE FROM vehicle_cloud_inh WHERE id = #{id}
+    </delete>
+</mapper>

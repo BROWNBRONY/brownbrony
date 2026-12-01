@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.web.vehiclecloud.mapper.CustomDataMapper">
+
+    <resultMap id="CustomDataResultMap" type="com.web.vehiclecloud.entity.CustomData">
+        <id property="id" column="id"/>
+        <result property="vehicleId" column="vehicle_id"/>
+        <result property="direction" column="direction"/>
+        <result property="dataLen" column="data_len"/>
+        <result property="data" column="data"/>
+        <result property="createTime" column="create_time"/>
+    </resultMap>
+
+    <select id="selectAll" resultMap="CustomDataResultMap">
+        SELECT * FROM custom_data ORDER BY create_time DESC
+    </select>
+
+    <select id="selectByVehicleIdAndDirection" resultMap="CustomDataResultMap">
+        SELECT * FROM custom_data
+        WHERE (vehicle_id = #{vehicleId} OR #{vehicleId} = '') AND direction = #{direction}
+        ORDER BY create_time DESC
+    </select>
+
+    <select id="selectById" resultMap="CustomDataResultMap" parameterType="long">
+        SELECT * FROM custom_data WHERE id = #{id}
+    </select>
+
+    <insert id="insert" parameterType="com.web.vehiclecloud.entity.CustomData" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO custom_data
+        (vehicle_id, direction, data_len, data, create_time)
+        VALUES
+        (#{vehicleId}, #{direction}, #{dataLen}, #{data}, #{createTime})
+    </insert>
+
+    <delete id="deleteById" parameterType="long">
+        DELETE FROM custom_data WHERE id = #{id}
+    </delete>
+</mapper>

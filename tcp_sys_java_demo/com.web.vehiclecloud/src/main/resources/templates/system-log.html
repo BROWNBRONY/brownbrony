@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>システムログ</title>
+    <style>
+        pre { background: #f8f8f8; border: 1px solid #ccc; padding: 10px; }
+        p { margin: 0; padding: 2px 0; } /* 行間調整用スタイル */
+    </style>
+</head>
+<body>
+<h2>システムログ</h2>
+<pre>
+    <p th:each="line : ${logLines}" th:text="${line}"></p>
+</pre>
+</body>
+</html>
