@@ -1,4 +1,4 @@
-# brownbrony　羅 博文 (Bowen Luo) | Aspiring Cloud & Infrastructure Engineer / クラウド・インフラエンジニアを目指す
+# brownbrony | Aspiring Cloud & Infrastructure Engineer / クラウド・インフラエンジニアを目指す
 
 **English**
 A personal repository for my study and practice code, covering Python, Linux, and Java.
