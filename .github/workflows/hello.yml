@@ -13,7 +13,11 @@ jobs:
 
     steps:
       - name: Download repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
+
+      - name: Check shell syntax
+        run: |
+          bash -n ./hello.sh
 
       - name: Run shell script
         run: |
