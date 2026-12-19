@@ -14,3 +14,5 @@ echo "Operating system:"
 uname -a
 
 echo "Script execution completed."
+if [ 1 -eq 1 ]; then
+    echo "Syntax test"
